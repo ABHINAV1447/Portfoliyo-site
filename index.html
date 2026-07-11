@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saizou | Anime Portfolio & Showreel</title>
+    <meta name="description"
+        content="Portfolio of Saizou - Animator, Editor, and Storyteller. Showcasing anime-style artworks and animation showreels.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="watermark left">SAIZOU</div>
+    <div class="watermark right">SAIZOU</div>
+
+    <header id="header">
+        <nav>
+            <div class="logo">SAIZOU</div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#artworks">Artworks</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="glitch-text" data-text="PORTFOLIO">PORTFOLIO</h1>
+                    <h1 class="outline-text">SHOWREEL</h1>
+                    <h1 class="accent-text">ARTWORKS</h1>
+                    <p class="hero-subtext">Creating digital stories through animation and art.</p>
+                    <a href="#contact" class="btn-primary">CONTACT</a>
+                </div>
+                <div class="hero-image">
+                    <div class="image-wrapper">
+                        <!-- Placeholder for Hero Image -->
+                        <div class="placeholder-img hero-placeholder"></div>
+                        <img src="assets/hero_bg_new.webp" alt="Saizou Hero Character" class="main-art"
+                            onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section reveal">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2 class="section-title">ABOUT ME</h2>
+                        <h3 class="subtitle">Animator, Editor, Storyteller.</h3>
+                        <p>Hi, I'm Saizou. I specialize in high-energy anime transitions and storytelling through
+                            motion. With a passion for visual excellence, I bring characters to life across various
+                            digital mediums.</p>
+                    </div>
+                    <div class="about-visual">
+                        <div class="profile-circle">
+                            <img src="assets/profile_new_small.webp" alt="Profile"
+                                onerror="this.parentElement.classList.add('placeholder')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="artworks" class="artworks-section reveal">
+            <div class="container">
+                <h2 class="section-title">ARTWORKS</h2>
+                <p class="subtitle">Some of the artworks I made throughout 2025</p>
+
+                <div class="artwork-grid">
+                    <div class="artwork-item">
+                        <div class="artwork-wrapper">
+                            <div class="placeholder-img"></div>
+                            <img src="assets/figma_export.webp" alt="Re:Zero Artwork"
+                                onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <div class="artwork-item">
+                        <div class="artwork-wrapper">
+                            <div class="placeholder-img"></div>
+                            <img src="assets/new_year_2026.webp" alt="New Year 2026" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <div class="artwork-item">
+                        <div class="artwork-wrapper">
+                            <div class="placeholder-img"></div>
+                            <img src="assets/miku.webp" alt="Hatsune Miku" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <div class="artwork-item">
+                        <div class="artwork-wrapper">
+                            <div class="placeholder-img"></div>
+                            <img src="assets/hero_artwork.webp" alt="Hero Artwork" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <div class="artwork-item">
+                        <div class="artwork-wrapper">
+                            <div class="placeholder-img"></div>
+                            <img src="assets/conan.webp" alt="Conan Artwork" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <div class="artwork-item">
+                        <div class="artwork-wrapper">
+                            <div class="placeholder-img"></div>
+                            <img src="assets/invisible_man.webp" alt="Invisible Man Artwork"
+                                onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <h2>READY TO START A PROJECT?</h2>
+                <form action="https://formsubmit.co/saizou.work@gmail.com" method="POST" class="contact-form">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="New message from Saizou Portfolio!">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <button type="submit" class="btn-primary">SEND MESSAGE</button>
+                </form>
+                <div class="social-links">
+                    <a href="https://x.com/SaizouSuki" target="_blank" rel="noopener noreferrer">X / TWITTER</a>
+                    <a href="https://www.instagram.com/saizou_suki/" target="_blank"
+                        rel="noopener noreferrer">INSTAGRAM</a>
+                    <a href="#">ARTSTATION</a>
+                </div>
+                <p class="copyright">&copy; 2025 SAIZOU. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
