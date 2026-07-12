@@ -13,6 +13,9 @@
 
 <body>
 
+    <!-- Spotlight follow effect -->
+    <div class="spotlight"></div>
+
     <!-- Navigation -->
     <nav class="glass-nav">
         <ul>
@@ -22,28 +25,35 @@
             <li><a href="#projects">Work</a></li>
             <li><a href="#ai-showcase">AI Skills</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li class="theme-toggle-container"><button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">🌙</button></li>
         </ul>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero-section">
+        <!-- 3D Canvas -->
+        <canvas id="hero-canvas"></canvas>
+
         <div class="hero-content">
             <div class="status-badge">
                 <span class="pulse-dot"></span>
                 <span class="status-text">SYSTEM.ONLINE</span>
             </div>
             <h1 class="hero-title">Abhinav Singh</h1>
-            <div class="terminal-box">
+            <div class="terminal-box" id="hero-terminal">
                 <span class="prompt">~/user/abhinav> </span>
-                <span id="typewriter"></span><span class="cursor">_</span>
+                <span id="typewriter"></span>
+                <input type="text" id="cli-input" class="cli-input hidden" placeholder="Type /help..." autocomplete="off" spellcheck="false" maxlength="30">
+                <span class="cursor">_</span>
             </div>
+            <div id="cli-output" class="cli-output-container hidden"></div>
             <p class="hero-description">
                 B.Sc. IT Student & Aspiring Developer | Specialized in Java, Python, and Power Apps with a focus on
                 building efficient applications and automated workflows.
             </p>
             <div class="hero-buttons">
                 <a href="#projects" class="btn btn-primary">Initialize Sequence</a>
-                <a href="cv (1).pdf" download="Abhinav_Singh_CV.pdf" class="btn btn-secondary">Extract Data (CV)</a>
+                <button id="view-cv-btn" class="btn btn-secondary">Extract Data (CV)</button>
             </div>
         </div>
 
@@ -176,13 +186,13 @@
                     <div class="orbit-wrapper">
                         <div class="center-node">AS</div>
                         <div class="orbit-ring ring-1">
-                            <div class="orbit-item icon-py">Py</div>
-                            <div class="orbit-item icon-js">Java</div>
+                            <div class="orbit-item icon-py" title="Python"><span>Py</span></div>
+                            <div class="orbit-item icon-js" title="Java"><span>Java</span></div>
                         </div>
                         <div class="orbit-ring ring-2">
-                            <div class="orbit-item icon-db">SQL</div>
-                            <div class="orbit-item icon-ai">PA</div>
-                            <div class="orbit-item icon-cloud">.NET</div>
+                            <div class="orbit-item icon-db" title="SQL / Databases"><span>SQL</span></div>
+                            <div class="orbit-item icon-ai" title="Power Apps"><span>PA</span></div>
+                            <div class="orbit-item icon-cloud" title=".NET Framework"><span>.NET</span></div>
                         </div>
                     </div>
                 </div>
@@ -292,7 +302,7 @@
     <section id="projects" class="projects-section">
         <h2 class="section-title">Deployed Modules</h2>
         <div class="projects-grid">
-            <div class="project-card glass-panel">
+            <div class="project-card glass-panel" data-project="expense-tracker" data-title="Expense Tracker (Android)" data-type="Mobile App" data-desc="Designed and built a mobile Android application to manage, categorize, and log personal expenses in real-time. Features robust MySQL integration, monthly budget threshold notifications, local database synchronization, and automated data visualization analytics." data-tech="Java, XML, MySQL, JUnit, Git" data-source="#" data-demo="#">
                 <div class="project-type">Mobile App</div>
                 <h3 class="project-title">Expense Tracker (Android)</h3>
                 <p class="project-desc">Designed an Android app using Java and XML with robust backend functionality.
@@ -300,9 +310,9 @@
                 <div class="project-tags">
                     <span>Java</span><span>MySQL</span><span>JUnit</span><span>GitHub</span>
                 </div>
-                <a href="#" class="project-link">Analyze Source ⭢</a>
+                <a href="#" class="project-link trigger-project-modal">Analyze Source ⭢</a>
             </div>
-            <div class="project-card glass-panel">
+            <div class="project-card glass-panel" data-project="car-care" data-title="Car Care System" data-type="Web Application" data-desc="Automated core services like inventory and rentals. Built an intuitive UI and a scalable backend using ASP.NET Core and SQL Server. Designed to streamline client vehicle leases, maintain component checkups logs, and execute analytics queries." data-tech="ASP.NET Core, SQL Server, HTML5, Bootstrap, JavaScript" data-source="#" data-demo="https://carcarez.netlify.app/">
                 <div class="project-type">Web Application</div>
                 <h3 class="project-title">Car Care System</h3>
                 <p class="project-desc">Automated core processes like inventory and rentals. Built an intuitive UI and a
@@ -310,9 +320,9 @@
                 <div class="project-tags">
                     <span>ASP.NET</span><span>JavaScript</span><span>HTML5</span><span>SQL Server</span>
                 </div>
-                <a href="https://carcarez.netlify.app/" target="_blank" class="project-link">Live Demo ⭢</a>
+                <a href="#" class="project-link trigger-project-modal">Live Demo ⭢</a>
             </div>
-            <div class="project-card glass-panel">
+            <div class="project-card glass-panel" data-project="mechanic-runner" data-title="Mechanic Runner" data-type="Browser Game" data-desc="An endless runner browser game where you dodge obstacles, collect tools, and survive. Built completely in Vanilla JS canvas rendering. Features retro jump & slide physics, high-scores storage in local cache, dynamic sprite maps, and an in-game garage upgrading shop." data-tech="JavaScript, HTML5, CSS3, Canvas API, Web Audio" data-source="https://github.com/ABHINAV1447/mechanic-runner" data-demo="https://mechanic-runner.netlify.app/">
                 <div class="project-type">Browser Game</div>
                 <h3 class="project-title">Mechanic Runner</h3>
                 <p class="project-desc">An endless runner browser game where you dodge obstacles, collect tools, and
@@ -322,7 +332,7 @@
                     <span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Canvas</span>
                 </div>
                 <div style="display:flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
-                    <a href="https://mechanic-runner.netlify.app/" target="_blank" class="project-link">Live Demo ⭢</a>
+                    <a href="#" class="project-link trigger-project-modal">Live Demo ⭢</a>
                     <a href="https://github.com/ABHINAV1447/mechanic-runner" target="_blank" class="project-link">GitHub Source ⭢</a>
                 </div>
             </div>
@@ -493,6 +503,15 @@
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Transmit Data</button>
             </form>
+            
+            <!-- Transmission Console Logs -->
+            <div id="contact-console" class="contact-console-panel hidden">
+                <div class="console-header">
+                    <span class="console-dot"></span>
+                    <span class="console-title">TRANSMISSION_FEED.LOG</span>
+                </div>
+                <div class="console-body" id="contact-console-logs"></div>
+            </div>
         </div>
     </section>
 
@@ -500,6 +519,45 @@
         <p>SYSTEM.HALTED // Abhinav Singh © 2026</p>
     </footer>
 
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="modal-overlay hidden">
+        <div class="modal-window glass-panel">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <span class="project-modal-type" id="modal-project-type">Web App</span>
+                <h3 class="project-modal-title" id="modal-project-title">Project Name</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modal-project-desc">Detailed project description goes here...</p>
+                <div class="modal-tech-box">
+                    <h4>STACK_ELEMENTS:</h4>
+                    <div class="project-tags" id="modal-project-tech"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="#" target="_blank" class="btn btn-primary" id="modal-demo-link">Live Demo ↗</a>
+                <a href="#" target="_blank" class="btn btn-secondary" id="modal-source-link">Source Code ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CV PDF Viewer Modal -->
+    <div id="cv-modal" class="modal-overlay hidden">
+        <div class="modal-window glass-panel cv-modal-window">
+            <button class="modal-close" id="cv-close-btn">&times;</button>
+            <div class="modal-header">
+                <h3 class="project-modal-title">Abhinav_Singh_CV.pdf</h3>
+            </div>
+            <div class="modal-body cv-modal-body">
+                <iframe src="cv (1).pdf" width="100%" height="100%" style="border:none;"></iframe>
+            </div>
+            <div class="modal-footer">
+                <a href="cv (1).pdf" download="Abhinav_Singh_CV.pdf" class="btn btn-primary">Download PDF ⭳</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="main.js"></script>
 </body>
 
